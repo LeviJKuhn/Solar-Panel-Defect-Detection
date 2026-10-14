@@ -8,7 +8,7 @@
 Early fault detection can help maintenance teams prioritize inspections and keep solar installations running efficiently. This project uses transferred learning on a ResNet-18 model to classify solar panel images into six condition categories (Clean, Dusty, Bird-drop, Snow-Covered, Physical-Damage, Electrical-damage). The model is trained on a Kaggle image dataset, evaluated against two baseline models, and interpreted using GradCAM to visualize what the model "sees" when making predictions. A Streamlit app lets users upload an image and get an instant classification.
 
 ### Research Question   
-"Can convolutional neural networks (CNNs) accurately classify environmental degradation in solar panel images, such as snow cover, dust layers, cracking, or discoloration, to support automated maintenance detection?"  
+"How can convolutional neural networks help correctly classify pictures of solar panels affected by environmental factors?"
 
 ## Algorithm     
 Using an existing computer vision model, ResNet18, we performed a transferred learning technique to fine-tune its ability to recognize solar panels and the associated defects by replacing its classification head. 
