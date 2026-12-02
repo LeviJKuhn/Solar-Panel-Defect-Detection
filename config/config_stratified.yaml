@@ -4,7 +4,7 @@ data:
   image_size: 224
   batch_size: 25
   train_split: 0.8
-  stratified: true       # <- the only difference from config.yaml
+  stratified: true       # same as config.yaml; this file differs only in output paths
   seed: 42
   class_names:
     - Bird-drop
@@ -22,9 +22,9 @@ model:
 
 train:
   epochs: 10
-  learning_rate: 0.001
+  learning_rate: 0.0001
 
 output:
-  # Separate paths so this run doesn't overwrite the random-split results
+  # Separate paths so this run doesn't overwrite the config.yaml results
   model_path: "models/fine_tuned_model_stratified.pth"
   figures_dir: "outputs/figures/stratified"

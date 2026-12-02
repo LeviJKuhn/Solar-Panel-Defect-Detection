@@ -17,7 +17,7 @@ import torch.nn as nn
 import torch.optim as optim
 
 from src.config import load_config
-from src.data import get_dataloaders
+from src.data import get_dataloaders, get_random_split_dataloaders
 from src.model import build_model
 from src.train import get_device, train_model
 from src.evaluate import evaluate_model, plot_confusion_matrix
@@ -31,13 +31,21 @@ def main():
 
     cfg = load_config(args.config)
 
-    split_type = "stratified" if cfg["data"].get("stratified", False) else "random"
+    # Stratified is the project default (see src/data.py); set
+    # `stratified: false` in the config to use the random-split baseline.
+    use_stratified = cfg["data"].get("stratified", True)
+    if use_stratified:
+        split_type = "stratified"
+        load_data = get_dataloaders
+    else:
+        split_type = "random"
+        load_data = get_random_split_dataloaders
     print(f"Split strategy: {split_type}")
 
     os.makedirs(cfg["output"]["figures_dir"], exist_ok=True)
     os.makedirs(os.path.dirname(cfg["output"]["model_path"]), exist_ok=True)
 
-    train_loader, test_loader, dataset = get_dataloaders(cfg)
+    train_loader, test_loader, dataset = load_data(cfg)
     class_names = dataset.classes  # sanity source of truth vs. config list
 
     device = get_device()
